@@ -66,7 +66,7 @@
   .photo-caption { color: #5c1a42; font-size: 11px; font-weight: bold; margin-top: 4px; }
 </style>
 <style>
-  .bottom-bar { width: 936px; margin: 10px auto 0 auto; position: relative; z-index: 2; text-align: center; }
+  .bottom-bar { width: 936px; margin: 10px auto 0 auto; position: relative; z-index: 1; text-align: center; }
   .trophy-btn {
     display: inline-block; width: 215px; height: 48px; background: rgba(25, 12, 40, 0.9);
     border: 2px outset #b388ff; border-radius: 8px; margin: 0 4px;
@@ -79,14 +79,12 @@
 
   .letter-btn {
     display: inline-block; width: 210px; height: 48px; margin-left: 6px; vertical-align: middle;
-    background: -webkit-linear-gradient(top, #ff66b2 0%, #c2185b 100%);
-    background: linear-gradient(to bottom, #ff66b2 0%, #c2185b 100%);
+    background: #d81b60;
     border: 2px outset #ffcce6; border-radius: 10px; color: #fff;
     font-size: 15px; font-weight: bold; line-height: 44px; text-align: center; cursor: pointer;
   }
   .letter-btn:active { border-style: inset; }
 
-  /* Notificación sin salirse de la pantalla */
   .ps-toast {
     position: absolute; top: 26px; right: 14px; width: 300px; background: #1e2028;
     border: 2px outset #ffd700; border-radius: 6px; padding: 7px 10px; z-index: 20;
@@ -98,8 +96,8 @@
   .toast-main { font-size: 12px; font-weight: bold; color: #ffd700; margin-top: 2px; }
 
   .modal-overlay {
-    display: none; position: absolute; top: 0; left: 0; width: 960px; height: 480px;
-    background: rgba(12, 4, 20, 0.88); z-index: 30;
+    display: none; position: fixed; top: 0; left: 0; width: 960px; height: 480px;
+    background: rgba(12, 4, 20, 0.94); z-index: 9999;
   }
   .modal-overlay.open { display: block; }
   .letter-window {
