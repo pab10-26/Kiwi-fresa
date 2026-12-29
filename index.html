@@ -3,110 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=960, user-scalable=no">
-<title>¡Lo logramos! - Para Ari</title>
+<title>¡Lo logramos! - 3 Años con Ari</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     width: 960px; height: 544px; overflow: hidden;
-    font-family: "Trebuchet MS", Arial, sans-serif; color: #fff;
-    background: -webkit-linear-gradient(135deg, #1b0a2a 0%, #4a154b 45%, #8a1c59 80%, #2b0f3a 100%);
-    background: linear-gradient(135deg, #1b0a2a 0%, #4a154b 45%, #8a1c59 80%, #2b0f3a 100%);
+    font-family: "Trebuchet MS", Tahoma, Verdana, sans-serif; color: #fff;
+    background: -webkit-linear-gradient(135deg, #1b0a2a 0%, #4a154b 50%, #8a1c59 100%);
+    background: linear-gradient(135deg, #1b0a2a 0%, #4a154b 50%, #8a1c59 100%);
     position: relative;
   }
-  .xmb-wave {
-    position: absolute; top: -120px; left: -100px; width: 1200px; height: 400px;
-    background: rgba(255, 182, 225, 0.08); border-radius: 50%;
-    -webkit-transform: rotate(-8deg); transform: rotate(-8deg); pointer-events: none;
+  /* Cuadrícula retro 2000era estática (0% lag) */
+  .y2k-grid {
+    position: absolute; top: 0; left: 0; width: 960px; height: 544px;
+    background-image: -webkit-linear-gradient(rgba(255, 182, 225, 0.06) 1px, transparent 1px),
+                      -webkit-linear-gradient(90deg, rgba(255, 182, 225, 0.06) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(255, 182, 225, 0.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255, 182, 225, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
   }
-  #stars { position: absolute; top: 0; left: 0; width: 960px; height: 544px; pointer-events: none; }
-  .star { position: absolute; color: #ffd6f0; font-size: 14px; -webkit-animation: twinkle 2.5s infinite alternate; animation: twinkle 2.5s infinite alternate; }
-  @-webkit-keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.95; } }
-  @keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.95; } }
-  .header { text-align: center; padding-top: 12px; position: relative; z-index: 2; }
-  .main-title { font-size: 32px; font-weight: bold; letter-spacing: 2px; color: #ffe6f5; text-shadow: 0 2px 10px rgba(255, 105, 180, 0.8); }
-  .subtitle { font-size: 13px; color: #f8bbd0; margin-top: 2px; }
+  /* Barra superior estilo MSN / Y2K */
+  .top-ticker {
+    width: 960px; height: 24px; background: rgba(18, 6, 30, 0.85);
+    border-bottom: 1px solid #ff80bf; color: #ffd6f0; font-size: 12px;
+    line-height: 23px; position: relative; z-index: 2;
+  }
+  .header { text-align: center; padding-top: 6px; position: relative; z-index: 2; }
+  .main-title { font-size: 30px; font-weight: bold; letter-spacing: 2px; color: #ffe6f5; }
+  .blink-star {
+    color: #ffd700; display: inline-block;
+    -webkit-animation: y2kBlink 1.2s infinite alternate; animation: y2kBlink 1.2s infinite alternate;
+  }
+  @-webkit-keyframes y2kBlink { from { opacity: 0.35; } to { opacity: 1; } }
+  @keyframes y2kBlink { from { opacity: 0.35; } to { opacity: 1; } }
+
   .counter-box {
-    display: inline-block; margin-top: 8px; background: rgba(20, 8, 32, 0.65);
-    border: 2px solid rgba(255, 182, 225, 0.5); border-radius: 14px; padding: 6px 20px;
+    display: inline-block; margin-top: 6px; background: rgba(20, 8, 32, 0.82);
+    border: 2px outset #ff99cc; border-radius: 10px; padding: 5px 18px;
   }
   .time-unit { display: inline-block; margin: 0 14px; text-align: center; }
-  .time-num { font-size: 24px; font-weight: bold; color: #ffd700; text-shadow: 0 0 8px rgba(255, 215, 0, 0.6); }
-  .time-label { font-size: 11px; text-transform: uppercase; color: #f48fb1; }
-  .gallery { width: 900px; margin: 14px auto 0 auto; text-align: center; position: relative; z-index: 2; }
-  .photo-card {
-    display: inline-block; width: 240px; background: #fff9fc; padding: 8px 8px 12px 8px;
-    margin: 0 18px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.55); vertical-align: top;
+  .time-num { font-size: 23px; font-weight: bold; color: #ffd700; }
+  .time-label { font-size: 10px; text-transform: uppercase; color: #f48fb1; letter-spacing: 1px; }
+
+  /* Fotos estilo ventanas retro 2000s */
+  .gallery { width: 920px; margin: 12px auto 0 auto; text-align: center; position: relative; z-index: 2; }
+  .win-card {
+    display: inline-block; width: 244px; background: #ffe6f2;
+    border: 2px outset #ffcce6; border-radius: 6px;
+    margin: 0 16px; vertical-align: top; padding-bottom: 6px;
   }
-  .photo-card.left { -webkit-transform: rotate(-2.5deg); transform: rotate(-2.5deg); }
-  .photo-card.center { -webkit-transform: translateY(-4px); transform: translateY(-4px); border: 2px solid #ffd700; }
-  .photo-card.right { -webkit-transform: rotate(2.5deg); transform: rotate(2.5deg); }
-  .photo-frame { width: 220px; height: 165px; background: #2c1238; border-radius: 6px; overflow: hidden; }
+  .win-card.center { border-color: #ffd700; background: #fff5cc; }
+  .win-bar {
+    height: 20px; padding: 0 6px; text-align: left; font-size: 11px; font-weight: bold;
+    color: #fff; line-height: 20px; border-radius: 3px 3px 0 0;
+    background: -webkit-linear-gradient(left, #9c27b0 0%, #e91e63 100%);
+    background: linear-gradient(to right, #9c27b0 0%, #e91e63 100%);
+  }
+  .win-dots { float: right; font-size: 10px; letter-spacing: 1px; }
+  .photo-frame {
+    width: 228px; height: 158px; margin: 6px auto 0 auto;
+    background: #2c1238; border: 2px inset #e0a3c2; overflow: hidden;
+  }
   .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .photo-caption { color: #5c1a42; font-size: 13px; font-weight: bold; margin-top: 7px; }
-  .bottom-bar { width: 930px; margin: 16px auto 0 auto; position: relative; z-index: 2; text-align: center; }
-  .trophy-btn {
-    display: inline-block; width: 215px; height: 56px; background: rgba(25, 12, 40, 0.85);
-    border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 12px; margin: 0 5px;
-    padding: 7px 10px; text-align: left; vertical-align: middle; cursor: pointer;
-  }
-  .trophy-icon { float: left; width: 32px; height: 38px; margin-right: 8px; padding-top: 4px; }
-  .trophy-title { font-size: 12px; font-weight: bold; color: #ffd700; display: block; }
-  .trophy-desc { font-size: 11px; color: #e1bee7; display: block; margin-top: 2px; }
-  .letter-btn {
-    display: inline-block; width: 205px; height: 56px; margin-left: 6px; vertical-align: middle;
-    background: -webkit-linear-gradient(top, #ff5e9c 0%, #d81b60 100%);
-    background: linear-gradient(to bottom, #ff5e9c 0%, #d81b60 100%);
-    border: 2px solid #ffd6e7; border-radius: 28px; color: #fff; font-size: 16px;
-    font-weight: bold; line-height: 52px; text-align: center; cursor: pointer;
-    box-shadow: 0 0 18px rgba(255, 64, 129, 0.8);
-    -webkit-animation: pulseBtn 1.8s infinite; animation: pulseBtn 1.8s infinite;
-  }
-  @-webkit-keyframes pulseBtn { 0%, 100% { -webkit-transform: scale(1); } 50% { -webkit-transform: scale(1.04); } }
-  @keyframes pulseBtn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  .photo-caption { color: #5c1a42; font-size: 12px; font-weight: bold; margin-top: 5px; }
 </style>
 <style>
-  .ps-toast {
-    position: absolute; top: 14px; right: -340px; width: 315px; background: rgba(28, 30, 38, 0.95);
-    border: 1px solid #ffd700; border-left: 5px solid #ffd700; border-radius: 8px;
-    padding: 10px 14px; z-index: 20; -webkit-transition: right 0.45s ease; transition: right 0.45s ease;
+  .bottom-bar { width: 936px; margin: 12px auto 0 auto; position: relative; z-index: 2; text-align: center; }
+  .trophy-btn {
+    display: inline-block; width: 205px; height: 54px; background: rgba(25, 12, 40, 0.9);
+    border: 2px outset #b388ff; border-radius: 8px; margin: 0 4px;
+    padding: 6px 8px; text-align: left; vertical-align: middle; cursor: pointer;
   }
-  .ps-toast.show { right: 16px; }
-  .toast-sub { font-size: 11px; color: #bdbdbd; text-transform: uppercase; }
-  .toast-main { font-size: 14px; font-weight: bold; color: #ffd700; margin-top: 2px; }
+  .trophy-btn:active { border-style: inset; }
+  .trophy-icon { float: left; width: 28px; height: 36px; margin-right: 7px; padding-top: 4px; }
+  .trophy-title { font-size: 12px; font-weight: bold; color: #ffd700; display: block; }
+  .trophy-desc { font-size: 10px; color: #e1bee7; display: block; margin-top: 2px; }
+
+  .letter-btn {
+    display: inline-block; width: 195px; height: 54px; margin-left: 4px; vertical-align: middle;
+    background: -webkit-linear-gradient(top, #ff66b2 0%, #c2185b 100%);
+    background: linear-gradient(to bottom, #ff66b2 0%, #c2185b 100%);
+    border: 2px outset #ffcce6; border-radius: 10px; color: #fff;
+    font-size: 15px; font-weight: bold; line-height: 50px; text-align: center; cursor: pointer;
+  }
+  .letter-btn:active { border-style: inset; }
+
+  /* Mini botón música Winamp */
+  .music-btn {
+    display: inline-block; width: 54px; height: 54px; margin-left: 4px; vertical-align: middle;
+    background: rgba(25, 12, 40, 0.9); border: 2px outset #80d8ff; border-radius: 8px;
+    color: #80d8ff; font-size: 18px; font-weight: bold; line-height: 50px; text-align: center; cursor: pointer;
+  }
+  .music-btn:active { border-style: inset; }
+
+  /* Notificación Trofeo */
+  .ps-toast {
+    position: absolute; top: 30px; right: -340px; width: 315px; background: #1e2028;
+    border: 2px outset #ffd700; border-radius: 6px; padding: 8px 12px; z-index: 20;
+    -webkit-transition: right 0.35s ease; transition: right 0.35s ease;
+  }
+  .ps-toast.show { right: 14px; }
+  .toast-sub { font-size: 10px; color: #bdbdbd; text-transform: uppercase; }
+  .toast-main { font-size: 13px; font-weight: bold; color: #ffd700; margin-top: 2px; }
+
+  /* Ventana de la Carta estilo Windows 2000 / Y2K */
   .modal-overlay {
     display: none; position: absolute; top: 0; left: 0; width: 960px; height: 544px;
-    background: rgba(12, 4, 20, 0.85); z-index: 30;
+    background: rgba(12, 4, 20, 0.88); z-index: 30;
   }
   .modal-overlay.open { display: block; }
-  .letter-card {
-    width: 660px; margin: 95px auto 0 auto; background: #fff8fb; color: #3d122d;
-    border: 4px solid #ffd700; border-radius: 18px; padding: 28px 34px; text-align: center;
+  .letter-window {
+    width: 720px; margin: 58px auto 0 auto; background: #fff0f7; color: #3d122d;
+    border: 3px outset #ff99cc; border-radius: 8px; overflow: hidden;
   }
-  .letter-header { font-size: 24px; font-weight: bold; color: #c2185b; margin-bottom: 14px; }
-  .letter-text { font-size: 20px; line-height: 1.5; color: #4a1535; margin-bottom: 22px; }
+  .letter-win-bar {
+    height: 28px; padding: 0 12px; color: #fff; font-size: 14px; font-weight: bold;
+    line-height: 28px; text-align: left;
+    background: -webkit-linear-gradient(left, #7b1fa2 0%, #e91e63 100%);
+    background: linear-gradient(to right, #7b1fa2 0%, #e91e63 100%);
+  }
+  .letter-body { padding: 20px 28px; text-align: center; }
+  .letter-heading { font-size: 22px; font-weight: bold; color: #c2185b; margin-bottom: 12px; }
+  .letter-text { font-size: 17px; line-height: 1.48; color: #3b0d28; margin-bottom: 18px; text-align: justify; }
   .close-btn {
-    display: inline-block; padding: 10px 28px; background: #c2185b; color: #fff;
-    font-size: 15px; font-weight: bold; border-radius: 20px; cursor: pointer;
+    display: inline-block; padding: 9px 26px; background: #c2185b; color: #fff;
+    border: 2px outset #ff99cc; font-size: 14px; font-weight: bold; border-radius: 6px; cursor: pointer;
   }
-  .heart-particle {
-    position: absolute; bottom: -30px; font-size: 26px; color: #ff4d94;
-    text-shadow: 0 0 8px rgba(255, 105, 180, 0.8); z-index: 40; pointer-events: none;
-    -webkit-animation: floatUp 3.5s linear forwards; animation: floatUp 3.5s linear forwards;
-  }
-  @-webkit-keyframes floatUp { 0% { bottom: -30px; opacity: 1; } 100% { bottom: 560px; opacity: 0; } }
-  @keyframes floatUp { 0% { bottom: -30px; opacity: 1; } 100% { bottom: 560px; opacity: 0; } }
+  .close-btn:active { border-style: inset; }
 </style>
 </head>
 <body>
-  <div class="xmb-wave"></div>
-  <div id="stars"></div>
+  <div class="y2k-grid"></div>
+  <audio id="bgMusic" src="musica.mp3" loop></audio>
+
+  <div class="top-ticker">
+    <marquee scrollamount="4">★ Bienvenida Ari ★ Edición Especial PS Vita 2000s ★ 3 Años Juntos (Desde el 11 de Enero de 2024) ♥ ¡Te amo muchísimo! ★</marquee>
+  </div>
+
   <div id="psToast" class="ps-toast">
     <div class="toast-sub">★ ¡Trofeo desbloqueado!</div>
-    <div id="toastTitle" class="toast-main">Platino: ¡Lo logramos, Ari!</div>
+    <div id="toastTitle" class="toast-main">Platino: ¡3 Años con Ari!</div>
   </div>
+
   <div class="header">
-    <div class="main-title">★ ¡Lo logramos! ★</div>
-    <div class="subtitle">Juntos desde el 11 de Enero de 2024</div>
+    <div class="main-title"><span class="blink-star">★</span> ¡Lo logramos! <span class="blink-star">★</span></div>
     <div class="counter-box">
       <div class="time-unit"><div id="days" class="time-num">0</div><div class="time-label">Días</div></div>
       <div class="time-unit"><div id="hours" class="time-num">00</div><div class="time-label">Horas</div></div>
@@ -114,33 +155,55 @@
       <div class="time-unit"><div id="seconds" class="time-num">00</div><div class="time-label">Segundos</div></div>
     </div>
   </div>
+
   <div class="gallery">
-    <div class="photo-card left"><div class="photo-frame"><img src="foto1.jpg"></div><div class="photo-caption">Nuestro comienzo ♥</div></div>
-    <div class="photo-card center"><div class="photo-frame"><img src="foto2.jpg"></div><div class="photo-caption">Tú y yo ★</div></div>
-    <div class="photo-card right"><div class="photo-frame"><img src="foto3.jpg"></div><div class="photo-caption">Por muchos más ♥</div></div>
+    <div class="win-card">
+      <div class="win-bar">recuerdo_01.jpg <span class="win-dots">_ □ X</span></div>
+      <div class="photo-frame"><img src="foto1.jpg"></div>
+      <div class="photo-caption">Nuestro comienzo ♥</div>
+    </div>
+    <div class="win-card center">
+      <div class="win-bar">nosotros_3anos.jpg <span class="win-dots">_ □ X</span></div>
+      <div class="photo-frame"><img src="foto2.jpg"></div>
+      <div class="photo-caption">Tú y yo ★</div>
+    </div>
+    <div class="win-card">
+      <div class="win-bar">para_siempre.jpg <span class="win-dots">_ □ X</span></div>
+      <div class="photo-frame"><img src="foto3.jpg"></div>
+      <div class="photo-caption">Por muchos más ♥</div>
+    </div>
   </div>
+
   <div class="bottom-bar">
-    <div class="trophy-btn" onclick="showTrophy('Bronce: El Inicio de Todo (11/01/2024)')">
-      <div class="trophy-icon"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#cd7f32" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
+    <div class="trophy-btn" onclick="showTrophy('Bronce: El Inicio (11/01/2024)')">
+      <div class="trophy-icon"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#cd7f32" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
       <div><span class="trophy-title">El Inicio de Todo</span><span class="trophy-desc">11 de Enero, 2024</span></div>
     </div>
     <div class="trophy-btn" onclick="showTrophy('Plata: Jugador 2 Conectado (Ari)')">
-      <div class="trophy-icon"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#e0e0e0" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
+      <div class="trophy-icon"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#e0e0e0" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
       <div><span class="trophy-title">Jugador 2 Conectado</span><span class="trophy-desc">Mejor equipo del mundo</span></div>
     </div>
-    <div class="trophy-btn" onclick="showTrophy('Platino: ¡Lo logramos juntos!')">
-      <div class="trophy-icon"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#80d8ff" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
-      <div><span class="trophy-title">Trofeo Platino</span><span class="trophy-desc">¡Lo logramos juntos!</span></div>
+    <div class="trophy-btn" onclick="showTrophy('Platino: ¡3 Años Juntos, Ari!')">
+      <div class="trophy-icon"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#80d8ff" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
+      <div><span class="trophy-title">Trofeo Platino</span><span class="trophy-desc">¡3 años juntos!</span></div>
     </div>
     <div class="letter-btn" onclick="openLetter()">✉ Abrir Carta</div>
+    <div id="musicBtn" class="music-btn" onclick="toggleMusic()">♪</div>
   </div>
+
   <div id="letterModal" class="modal-overlay">
-    <div class="letter-card">
-      <div class="letter-header">♥ Para Ari ♥</div>
-      <div class="letter-text">"Gracias por estos años que has estado junto a mí, espero lleguemos a muchos años más, ¡te amo muchísimo Ari!"</div>
-      <div class="close-btn" onclick="closeLetter()">Cerrar carta ♥</div>
+    <div class="letter-window">
+      <div class="letter-win-bar">carta_aniversario.txt - Bloc de notas <span class="win-dots">_ □ X</span></div>
+      <div class="letter-body">
+        <div class="letter-heading">♥ ¡FELIZ ANIVERSARIO! ♥</div>
+        <div class="letter-text">
+          Ari, quiero felicitarte por estos 3 años que hemos cumplido, y también agradecerte por todo lo que has compartido conmigo, por todo lo que me has enseñado, todos los momentos felices y tristes y todas las experiencias buenas y malas, sé que nos queda mucho camino por recorrer a ambos pero hoy quiero enfocarme en todo lo que hemos logrado, estoy orgulloso de ti y feliz con la compañía que me das. Te amo.
+        </div>
+        <div class="close-btn" onclick="closeLetter()">Cerrar ventana ♥</div>
+      </div>
     </div>
   </div>
+
 <script>
   var startDate = new Date(2024, 0, 11, 0, 0, 0);
   function updateCounter() {
@@ -156,40 +219,40 @@
   }
   setInterval(updateCounter, 1000);
   updateCounter();
-  var starsBox = document.getElementById('stars');
-  for (var i = 0; i < 20; i++) {
-    var st = document.createElement('div');
-    st.className = 'star'; st.innerHTML = '✦';
-    st.style.left = Math.floor(Math.random() * 940) + 'px';
-    st.style.top = Math.floor(Math.random() * 520) + 'px';
-    starsBox.appendChild(st);
-  }
+
   var toastTimer;
   function showTrophy(name) {
     var t = document.getElementById('psToast');
     document.getElementById('toastTitle').innerHTML = name;
     t.className = 'ps-toast show';
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function() { t.className = 'ps-toast'; }, 3200);
+    toastTimer = setTimeout(function() { t.className = 'ps-toast'; }, 3000);
   }
+
   function openLetter() {
     document.getElementById('letterModal').className = 'modal-overlay open';
-    var icons = ['♥', '★', '✦', '♦', '♥'];
-    for (var i = 0; i < 16; i++) {
-      (function(idx) {
-        setTimeout(function() {
-          var h = document.createElement('div');
-          h.className = 'heart-particle';
-          h.innerHTML = icons[Math.floor(Math.random() * icons.length)];
-          h.style.left = Math.floor(Math.random() * 900) + 20 + 'px';
-          document.body.appendChild(h);
-          setTimeout(function() { if (h.parentNode) h.parentNode.removeChild(h); }, 3600);
-        }, idx * 140);
-      })(i);
+    var audio = document.getElementById('bgMusic');
+    if (audio && audio.paused) {
+      audio.play();
+      document.getElementById('musicBtn').innerHTML = '❚❚';
     }
   }
   function closeLetter() { document.getElementById('letterModal').className = 'modal-overlay'; }
-  setTimeout(function() { showTrophy('Platino: ¡Lo logramos, Ari!'); }, 1000);
+
+  function toggleMusic() {
+    var audio = document.getElementById('bgMusic');
+    var btn = document.getElementById('musicBtn');
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play();
+      btn.innerHTML = '❚❚';
+    } else {
+      audio.pause();
+      btn.innerHTML = '♪';
+    }
+  }
+
+  setTimeout(function() { showTrophy('Platino: ¡3 Años con Ari!'); }, 800);
 </script>
 </body>
 </html>
