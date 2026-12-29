@@ -19,7 +19,7 @@
     -webkit-transform: rotate(-8deg); transform: rotate(-8deg); pointer-events: none;
   }
   #stars { position: absolute; top: 0; left: 0; width: 960px; height: 544px; pointer-events: none; }
-  .star { position: absolute; color: #ffd6f0; font-size: 13px; -webkit-animation: twinkle 2.5s infinite alternate; animation: twinkle 2.5s infinite alternate; }
+  .star { position: absolute; color: #ffd6f0; font-size: 14px; -webkit-animation: twinkle 2.5s infinite alternate; animation: twinkle 2.5s infinite alternate; }
   @-webkit-keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.95; } }
   @keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.95; } }
   .header { text-align: center; padding-top: 12px; position: relative; z-index: 2; }
@@ -49,7 +49,7 @@
     border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 12px; margin: 0 5px;
     padding: 7px 10px; text-align: left; vertical-align: middle; cursor: pointer;
   }
-  .trophy-icon { float: left; font-size: 25px; margin-right: 8px; line-height: 38px; }
+  .trophy-icon { float: left; width: 32px; height: 38px; margin-right: 8px; padding-top: 4px; }
   .trophy-title { font-size: 12px; font-weight: bold; color: #ffd700; display: block; }
   .trophy-desc { font-size: 11px; color: #e1bee7; display: block; margin-top: 2px; }
   .letter-btn {
@@ -66,7 +66,7 @@
 </style>
 <style>
   .ps-toast {
-    position: absolute; top: 14px; right: -340px; width: 310px; background: rgba(28, 30, 38, 0.95);
+    position: absolute; top: 14px; right: -340px; width: 315px; background: rgba(28, 30, 38, 0.95);
     border: 1px solid #ffd700; border-left: 5px solid #ffd700; border-radius: 8px;
     padding: 10px 14px; z-index: 20; -webkit-transition: right 0.45s ease; transition: right 0.45s ease;
   }
@@ -89,7 +89,8 @@
     font-size: 15px; font-weight: bold; border-radius: 20px; cursor: pointer;
   }
   .heart-particle {
-    position: absolute; bottom: -30px; font-size: 24px; z-index: 40; pointer-events: none;
+    position: absolute; bottom: -30px; font-size: 26px; color: #ff4d94;
+    text-shadow: 0 0 8px rgba(255, 105, 180, 0.8); z-index: 40; pointer-events: none;
     -webkit-animation: floatUp 3.5s linear forwards; animation: floatUp 3.5s linear forwards;
   }
   @-webkit-keyframes floatUp { 0% { bottom: -30px; opacity: 1; } 100% { bottom: 560px; opacity: 0; } }
@@ -100,11 +101,11 @@
   <div class="xmb-wave"></div>
   <div id="stars"></div>
   <div id="psToast" class="ps-toast">
-    <div class="toast-sub">🏆 ¡Trofeo desbloqueado!</div>
+    <div class="toast-sub">★ ¡Trofeo desbloqueado!</div>
     <div id="toastTitle" class="toast-main">Platino: ¡Lo logramos, Ari!</div>
   </div>
   <div class="header">
-    <div class="main-title">✨ ¡Lo logramos! ✨</div>
+    <div class="main-title">★ ¡Lo logramos! ★</div>
     <div class="subtitle">Juntos desde el 11 de Enero de 2024</div>
     <div class="counter-box">
       <div class="time-unit"><div id="days" class="time-num">0</div><div class="time-label">Días</div></div>
@@ -120,22 +121,22 @@
   </div>
   <div class="bottom-bar">
     <div class="trophy-btn" onclick="showTrophy('Bronce: El Inicio de Todo (11/01/2024)')">
-      <div class="trophy-icon">🥉</div>
+      <div class="trophy-icon"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#cd7f32" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
       <div><span class="trophy-title">El Inicio de Todo</span><span class="trophy-desc">11 de Enero, 2024</span></div>
     </div>
     <div class="trophy-btn" onclick="showTrophy('Plata: Jugador 2 Conectado (Ari)')">
-      <div class="trophy-icon">🥈</div>
+      <div class="trophy-icon"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#e0e0e0" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
       <div><span class="trophy-title">Jugador 2 Conectado</span><span class="trophy-desc">Mejor equipo del mundo</span></div>
     </div>
     <div class="trophy-btn" onclick="showTrophy('Platino: ¡Lo logramos juntos!')">
-      <div class="trophy-icon">🏆</div>
+      <div class="trophy-icon"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#80d8ff" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
       <div><span class="trophy-title">Trofeo Platino</span><span class="trophy-desc">¡Lo logramos juntos!</span></div>
     </div>
-    <div class="letter-btn" onclick="openLetter()">💌 Abrir Carta</div>
+    <div class="letter-btn" onclick="openLetter()">✉ Abrir Carta</div>
   </div>
   <div id="letterModal" class="modal-overlay">
     <div class="letter-card">
-      <div class="letter-header">💖 Para Ari 💖</div>
+      <div class="letter-header">♥ Para Ari ♥</div>
       <div class="letter-text">"Gracias por estos años que has estado junto a mí, espero lleguemos a muchos años más, ¡te amo muchísimo Ari!"</div>
       <div class="close-btn" onclick="closeLetter()">Cerrar carta ♥</div>
     </div>
@@ -173,7 +174,7 @@
   }
   function openLetter() {
     document.getElementById('letterModal').className = 'modal-overlay open';
-    var icons = ['❤️', '💖', '💕', '✨', '💗'];
+    var icons = ['♥', '★', '✦', '♦', '♥'];
     for (var i = 0; i < 16; i++) {
       (function(idx) {
         setTimeout(function() {
