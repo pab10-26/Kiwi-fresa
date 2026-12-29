@@ -38,7 +38,7 @@
 
   .counter-box {
     display: inline-block; margin-top: 4px; background: rgba(20, 8, 32, 0.82);
-    border: 2px outset #ff99cc; border-radius: 10px; padding: 4px 16px;
+    border: 2px solid #ff99cc; border-radius: 10px; padding: 4px 16px;
   }
   .time-unit { display: inline-block; margin: 0 12px; text-align: center; }
   .time-num { font-size: 20px; font-weight: bold; color: #ffd700; }
@@ -47,7 +47,7 @@
   .gallery { width: 920px; margin: 8px auto 0 auto; text-align: center; position: relative; z-index: 2; }
   .win-card {
     display: inline-block; width: 236px; background: #ffe6f2;
-    border: 2px outset #ffcce6; border-radius: 6px;
+    border: 2px solid #ffcce6; border-radius: 6px;
     margin: 0 14px; vertical-align: top; padding-bottom: 5px;
   }
   .win-card.center { border-color: #ffd700; background: #fff5cc; }
@@ -60,7 +60,7 @@
   .win-dots { float: right; font-size: 9px; letter-spacing: 1px; }
   .photo-frame {
     width: 220px; height: 142px; margin: 5px auto 0 auto;
-    background: #2c1238; border: 2px inset #e0a3c2; overflow: hidden;
+    background: #2c1238; border: 2px solid #e0a3c2; overflow: hidden;
   }
   .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .photo-caption { color: #5c1a42; font-size: 11px; font-weight: bold; margin-top: 4px; }
@@ -69,10 +69,9 @@
   .bottom-bar { width: 936px; margin: 10px auto 0 auto; position: relative; z-index: 1; text-align: center; }
   .trophy-btn {
     display: inline-block; width: 215px; height: 48px; background: rgba(25, 12, 40, 0.9);
-    border: 2px outset #b388ff; border-radius: 8px; margin: 0 4px;
+    border: 2px solid #b388ff; border-radius: 8px; margin: 0 4px;
     padding: 5px 8px; text-align: left; vertical-align: middle; cursor: pointer;
   }
-  .trophy-btn:active { border-style: inset; }
   .trophy-icon { float: left; width: 26px; height: 32px; margin-right: 7px; padding-top: 3px; }
   .trophy-title { font-size: 11px; font-weight: bold; color: #ffd700; display: block; }
   .trophy-desc { font-size: 10px; color: #e1bee7; display: block; margin-top: 1px; }
@@ -80,14 +79,13 @@
   .letter-btn {
     display: inline-block; width: 210px; height: 48px; margin-left: 6px; vertical-align: middle;
     background: #d81b60;
-    border: 2px outset #ffcce6; border-radius: 10px; color: #fff;
+    border: 2px solid #ffcce6; border-radius: 10px; color: #fff;
     font-size: 15px; font-weight: bold; line-height: 44px; text-align: center; cursor: pointer;
   }
-  .letter-btn:active { border-style: inset; }
 
   .ps-toast {
     position: absolute; top: 26px; right: 14px; width: 300px; background: #1e2028;
-    border: 2px outset #ffd700; border-radius: 6px; padding: 7px 10px; z-index: 20;
+    border: 2px solid #ffd700; border-radius: 6px; padding: 7px 10px; z-index: 20;
     opacity: 0; pointer-events: none;
     -webkit-transition: opacity 0.3s ease; transition: opacity 0.3s ease;
   }
@@ -102,7 +100,7 @@
   .modal-overlay.open { display: block; }
   .letter-window {
     width: 720px; margin: 36px auto 0 auto; background: #fff0f7; color: #3d122d;
-    border: 3px outset #ff99cc; border-radius: 8px; overflow: hidden;
+    border: 3px solid #ff99cc; border-radius: 8px; overflow: hidden;
   }
   .letter-win-bar {
     height: 26px; padding: 0 12px; color: #fff; font-size: 13px; font-weight: bold;
@@ -115,9 +113,8 @@
   .letter-text { font-size: 16px; line-height: 1.45; color: #3b0d28; margin-bottom: 16px; text-align: justify; }
   .close-btn {
     display: inline-block; padding: 8px 24px; background: #c2185b; color: #fff;
-    border: 2px outset #ff99cc; font-size: 13px; font-weight: bold; border-radius: 6px; cursor: pointer;
+    border: 2px solid #ff99cc; font-size: 13px; font-weight: bold; border-radius: 6px; cursor: pointer;
   }
-  .close-btn:active { border-style: inset; }
 </style>
 </head>
 <body ontouchmove="event.preventDefault();">
@@ -160,7 +157,7 @@
     </div>
   </div>
 
-  <div class="bottom-bar">
+  <div id="bottomBar" class="bottom-bar">
     <div class="trophy-btn" onclick="showTrophy('Bronce: El Inicio (11/01/2024)')">
       <div class="trophy-icon"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#cd7f32" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></div>
       <div><span class="trophy-title">El Inicio de Todo</span><span class="trophy-desc">11 de Enero, 2024</span></div>
@@ -215,10 +212,12 @@
   }
 
   function openLetter() {
+    document.getElementById('bottomBar').style.display = 'none';
     document.getElementById('letterModal').className = 'modal-overlay open';
   }
   function closeLetter() {
     document.getElementById('letterModal').className = 'modal-overlay';
+    document.getElementById('bottomBar').style.display = 'block';
   }
 
   setTimeout(function() { showTrophy('Platino: ¡3 Años con Ari!'); }, 800);
