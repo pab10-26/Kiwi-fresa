@@ -5,411 +5,190 @@
 <meta name="viewport" content="width=960, user-scalable=no">
 <title>¡Lo logramos! - Para Ari</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
-    width: 960px;
-    height: 544px;
-    overflow: hidden;
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    color: #ffffff;
+    width: 960px; height: 544px; overflow: hidden;
+    font-family: "Trebuchet MS", Arial, sans-serif; color: #fff;
     background: -webkit-linear-gradient(135deg, #1b0a2a 0%, #4a154b 45%, #8a1c59 80%, #2b0f3a 100%);
     background: linear-gradient(135deg, #1b0a2a 0%, #4a154b 45%, #8a1c59 80%, #2b0f3a 100%);
     position: relative;
   }
-  /* Onda estilo XMB retro */
   .xmb-wave {
-    position: absolute;
-    top: -120px;
-    left: -100px;
-    width: 1200px;
-    height: 400px;
-    background: rgba(255, 182, 225, 0.08);
-    border-radius: 50%;
-    -webkit-transform: rotate(-8deg);
-    transform: rotate(-8deg);
-    pointer-events: none;
+    position: absolute; top: -120px; left: -100px; width: 1200px; height: 400px;
+    background: rgba(255, 182, 225, 0.08); border-radius: 50%;
+    -webkit-transform: rotate(-8deg); transform: rotate(-8deg); pointer-events: none;
   }
-  #stars {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 960px;
-    height: 544px;
-    pointer-events: none;
-  }
-  .star {
-    position: absolute;
-    color: #ffd6f0;
-    font-size: 13px;
-    opacity: 0.65;
-    -webkit-animation: twinkle 2.5s infinite alternate;
-    animation: twinkle 2.5s infinite alternate;
-  }
-  @-webkit-keyframes twinkle {
-    from { opacity: 0.2; }
-    to { opacity: 0.95; }
-  }
-  @keyframes twinkle {
-    from { opacity: 0.2; }
-    to { opacity: 0.95; }
-  }
-
-  /* Encabezado y Contador */
-  .header {
-    text-align: center;
-    padding-top: 12px;
-    position: relative;
-    z-index: 2;
-  }
-  .main-title {
-    font-size: 32px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    color: #ffe6f5;
-    text-shadow: 0 2px 10px rgba(255, 105, 180, 0.8), 0 0 20px #ff4da6;
-  }
-  .subtitle {
-    font-size: 13px;
-    color: #f8bbd0;
-    margin-top: 2px;
-    letter-spacing: 1px;
-  }
+  #stars { position: absolute; top: 0; left: 0; width: 960px; height: 544px; pointer-events: none; }
+  .star { position: absolute; color: #ffd6f0; font-size: 13px; -webkit-animation: twinkle 2.5s infinite alternate; animation: twinkle 2.5s infinite alternate; }
+  @-webkit-keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.95; } }
+  @keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.95; } }
+  .header { text-align: center; padding-top: 12px; position: relative; z-index: 2; }
+  .main-title { font-size: 32px; font-weight: bold; letter-spacing: 2px; color: #ffe6f5; text-shadow: 0 2px 10px rgba(255, 105, 180, 0.8); }
+  .subtitle { font-size: 13px; color: #f8bbd0; margin-top: 2px; }
   .counter-box {
-    display: inline-block;
-    margin-top: 8px;
-    background: rgba(20, 8, 32, 0.65);
-    border: 2px solid rgba(255, 182, 225, 0.5);
-    border-radius: 14px;
-    padding: 6px 20px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    display: inline-block; margin-top: 8px; background: rgba(20, 8, 32, 0.65);
+    border: 2px solid rgba(255, 182, 225, 0.5); border-radius: 14px; padding: 6px 20px;
   }
-  .time-unit {
-    display: inline-block;
-    margin: 0 14px;
-    text-align: center;
-  }
-  .time-num {
-    font-size: 24px;
-    font-weight: bold;
-    color: #ffd700;
-    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
-  }
-  .time-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    color: #f48fb1;
-    letter-spacing: 1px;
-  }
-
-  /* Galería de 3 fotos */
-  .gallery {
-    width: 900px;
-    margin: 14px auto 0 auto;
-    text-align: center;
-    position: relative;
-    z-index: 2;
-  }
+  .time-unit { display: inline-block; margin: 0 14px; text-align: center; }
+  .time-num { font-size: 24px; font-weight: bold; color: #ffd700; text-shadow: 0 0 8px rgba(255, 215, 0, 0.6); }
+  .time-label { font-size: 11px; text-transform: uppercase; color: #f48fb1; }
+  .gallery { width: 900px; margin: 14px auto 0 auto; text-align: center; position: relative; z-index: 2; }
   .photo-card {
-    display: inline-block;
-    width: 240px;
-    background: #fff9fc;
-    padding: 8px 8px 12px 8px;
-    margin: 0 18px;
-    border-radius: 10px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-    vertical-align: top;
+    display: inline-block; width: 240px; background: #fff9fc; padding: 8px 8px 12px 8px;
+    margin: 0 18px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.55); vertical-align: top;
   }
-  .photo-card.left {
-    -webkit-transform: rotate(-2.5deg);
-    transform: rotate(-2.5deg);
-  }
-  .photo-card.center {
-    -webkit-transform: translateY(-4px);
-    transform: translateY(-4px);
-    border: 2px solid #ffd700;
-  }
-  .photo-card.right {
-    -webkit-transform: rotate(2.5deg);
-    transform: rotate(2.5deg);
-  }
-  .photo-frame {
-    width: 220px;
-    height: 165px;
-    background: #2c1238;
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .photo-caption {
-    color: #5c1a42;
-    font-size: 13px;
-    font-weight: bold;
-    margin-top: 7px;
-  }
-
-  /* Barra inferior: Trofeos y Botón Carta */
-  .bottom-bar {
-    width: 920px;
-    margin: 16px auto 0 auto;
-    position: relative;
-    z-index: 2;
-    text-align: center;
-  }
+  .photo-card.left { -webkit-transform: rotate(-2.5deg); transform: rotate(-2.5deg); }
+  .photo-card.center { -webkit-transform: translateY(-4px); transform: translateY(-4px); border: 2px solid #ffd700; }
+  .photo-card.right { -webkit-transform: rotate(2.5deg); transform: rotate(2.5deg); }
+  .photo-frame { width: 220px; height: 165px; background: #2c1238; border-radius: 6px; overflow: hidden; }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-caption { color: #5c1a42; font-size: 13px; font-weight: bold; margin-top: 7px; }
+  .bottom-bar { width: 930px; margin: 16px auto 0 auto; position: relative; z-index: 2; text-align: center; }
   .trophy-btn {
-    display: inline-block;
-    width: 215px;
-    height: 56px;
-    background: rgba(25, 12, 40, 0.8);
-    border: 1px solid rgba(255, 215, 0, 0.45);
-    border-radius: 12px;
-    margin: 0 6px;
-    padding: 7px 10px;
-    text-align: left;
-    vertical-align: middle;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    display: inline-block; width: 215px; height: 56px; background: rgba(25, 12, 40, 0.85);
+    border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 12px; margin: 0 5px;
+    padding: 7px 10px; text-align: left; vertical-align: middle; cursor: pointer;
   }
-  .trophy-btn:active {
-    background: rgba(255, 215, 0, 0.25);
-  }
-  .trophy-icon {
-    float: left;
-    font-size: 26px;
-    margin-right: 8px;
-    line-height: 38px;
-  }
-  .trophy-info {
-    overflow: hidden;
-  }
-  .trophy-title {
-    font-size: 12px;
-    font-weight: bold;
-    color: #ffd700;
-    display: block;
-  }
-  .trophy-desc {
-    font-size: 11px;
-    color: #e1bee7;
-    display: block;
-    margin-top: 2px;
-  }
-
+  .trophy-icon { float: left; font-size: 25px; margin-right: 8px; line-height: 38px; }
+  .trophy-title { font-size: 12px; font-weight: bold; color: #ffd700; display: block; }
+  .trophy-desc { font-size: 11px; color: #e1bee7; display: block; margin-top: 2px; }
   .letter-btn {
-    display: inline-block;
-    width: 205px;
-    height: 56px;
-    margin-left: 8px;
-    vertical-align: middle;
+    display: inline-block; width: 205px; height: 56px; margin-left: 6px; vertical-align: middle;
     background: -webkit-linear-gradient(top, #ff5e9c 0%, #d81b60 100%);
     background: linear-gradient(to bottom, #ff5e9c 0%, #d81b60 100%);
-    border: 2px solid #ffd6e7;
-    border-radius: 28px;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: bold;
-    line-height: 52px;
-    text-align: center;
-    cursor: pointer;
+    border: 2px solid #ffd6e7; border-radius: 28px; color: #fff; font-size: 16px;
+    font-weight: bold; line-height: 52px; text-align: center; cursor: pointer;
     box-shadow: 0 0 18px rgba(255, 64, 129, 0.8);
-    -webkit-animation: pulseBtn 1.8s infinite;
-    animation: pulseBtn 1.8s infinite;
+    -webkit-animation: pulseBtn 1.8s infinite; animation: pulseBtn 1.8s infinite;
   }
-  @-webkit-keyframes pulseBtn {
-    0% { -webkit-transform: scale(1); }
-    50% { -webkit-transform: scale(1.04); }
-    100% { -webkit-transform: scale(1); }
-  }
-  @keyframes pulseBtn {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.04); }
-    100% { transform: scale(1); }
-  }
-
-  /* Notificación estilo Trofeo PS Vita */
+  @-webkit-keyframes pulseBtn { 0%, 100% { -webkit-transform: scale(1); } 50% { -webkit-transform: scale(1.04); } }
+  @keyframes pulseBtn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+</style>
+<style>
   .ps-toast {
-    position: absolute;
-    top: 14px;
-    right: -340px;
-    width: 310px;
-    background: rgba(28, 30, 38, 0.95);
-    border: 1px solid #ffd700;
-    border-left: 5px solid #ffd700;
-    border-radius: 8px;
-    padding: 10px 14px;
-    z-index: 20;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
-    -webkit-transition: right 0.45s ease;
-    transition: right 0.45s ease;
+    position: absolute; top: 14px; right: -340px; width: 310px; background: rgba(28, 30, 38, 0.95);
+    border: 1px solid #ffd700; border-left: 5px solid #ffd700; border-radius: 8px;
+    padding: 10px 14px; z-index: 20; -webkit-transition: right 0.45s ease; transition: right 0.45s ease;
   }
-  .ps-toast.show {
-    right: 16px;
-  }
-  .toast-sub {
-    font-size: 11px;
-    color: #bdbdbd;
-    text-transform: uppercase;
-  }
-  .toast-main {
-    font-size: 14px;
-    font-weight: bold;
-    color: #ffd700;
-    margin-top: 2px;
-  }
-
-  /* Ventana de la Carta Secreta */
+  .ps-toast.show { right: 16px; }
+  .toast-sub { font-size: 11px; color: #bdbdbd; text-transform: uppercase; }
+  .toast-main { font-size: 14px; font-weight: bold; color: #ffd700; margin-top: 2px; }
   .modal-overlay {
-    display: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 960px;
-    height: 544px;
-    background: rgba(12, 4, 20, 0.82);
-    z-index: 30;
+    display: none; position: absolute; top: 0; left: 0; width: 960px; height: 544px;
+    background: rgba(12, 4, 20, 0.85); z-index: 30;
   }
-  .modal-overlay.open {
-    display: block;
-  }
+  .modal-overlay.open { display: block; }
   .letter-card {
-    width: 660px;
-    margin: 95px auto 0 auto;
-    background: #fff8fb;
-    color: #3d122d;
-    border: 4px solid #ffd700;
-    border-radius: 18px;
-    padding: 28px 34px;
-    text-align: center;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
-    position: relative;
+    width: 660px; margin: 95px auto 0 auto; background: #fff8fb; color: #3d122d;
+    border: 4px solid #ffd700; border-radius: 18px; padding: 28px 34px; text-align: center;
   }
-  .letter-header {
-    font-size: 24px;
-    font-weight: bold;
-    color: #c2185b;
-    margin-bottom: 14px;
-  }
-  .letter-text {
-    font-size: 20px;
-    line-height: 1.5;
-    color: #4a1535;
-    margin-bottom: 22px;
-  }
+  .letter-header { font-size: 24px; font-weight: bold; color: #c2185b; margin-bottom: 14px; }
+  .letter-text { font-size: 20px; line-height: 1.5; color: #4a1535; margin-bottom: 22px; }
   .close-btn {
-    display: inline-block;
-    padding: 10px 28px;
-    background: #c2185b;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: bold;
-    border-radius: 20px;
-    cursor: pointer;
+    display: inline-block; padding: 10px 28px; background: #c2185b; color: #fff;
+    font-size: 15px; font-weight: bold; border-radius: 20px; cursor: pointer;
   }
-
-  /* Corazones flotantes */
   .heart-particle {
-    position: absolute;
-    bottom: -30px;
-    font-size: 24px;
-    z-index: 40;
-    pointer-events: none;
-    -webkit-animation: floatUp 3.5s linear forwards;
-    animation: floatUp 3.5s linear forwards;
+    position: absolute; bottom: -30px; font-size: 24px; z-index: 40; pointer-events: none;
+    -webkit-animation: floatUp 3.5s linear forwards; animation: floatUp 3.5s linear forwards;
   }
-  @-webkit-keyframes floatUp {
-    0% { bottom: -30px; opacity: 1; }
-    100% { bottom: 560px; opacity: 0; }
-  }
-  @keyframes floatUp {
-    0% { bottom: -30px; opacity: 1; }
-    100% { bottom: 560px; opacity: 0; }
-  }
+  @-webkit-keyframes floatUp { 0% { bottom: -30px; opacity: 1; } 100% { bottom: 560px; opacity: 0; } }
+  @keyframes floatUp { 0% { bottom: -30px; opacity: 1; } 100% { bottom: 560px; opacity: 0; } }
 </style>
 </head>
 <body>
-
   <div class="xmb-wave"></div>
   <div id="stars"></div>
-
-  <!-- Notificación tipo Trofeo -->
   <div id="psToast" class="ps-toast">
     <div class="toast-sub">🏆 ¡Trofeo desbloqueado!</div>
     <div id="toastTitle" class="toast-main">Platino: ¡Lo logramos, Ari!</div>
   </div>
-
-  <!-- Título y Contador -->
   <div class="header">
     <div class="main-title">✨ ¡Lo logramos! ✨</div>
     <div class="subtitle">Juntos desde el 11 de Enero de 2024</div>
     <div class="counter-box">
-      <div class="time-unit">
-        <div id="days" class="time-num">0</div>
-        <div class="time-label">Días</div>
-      </div>
-      <div class="time-unit">
-        <div id="hours" class="time-num">00</div>
-        <div class="time-label">Horas</div>
-      </div>
-      <div class="time-unit">
-        <div id="minutes" class="time-num">00</div>
-        <div class="time-label">Minutos</div>
-      </div>
-      <div class="time-unit">
-        <div id="seconds" class="time-num">00</div>
-        <div class="time-label">Segundos</div>
-      </div>
+      <div class="time-unit"><div id="days" class="time-num">0</div><div class="time-label">Días</div></div>
+      <div class="time-unit"><div id="hours" class="time-num">00</div><div class="time-label">Horas</div></div>
+      <div class="time-unit"><div id="minutes" class="time-num">00</div><div class="time-label">Minutos</div></div>
+      <div class="time-unit"><div id="seconds" class="time-num">00</div><div class="time-label">Segundos</div></div>
     </div>
   </div>
-
-  <!-- 3 Fotos -->
   <div class="gallery">
-    <div class="photo-card left">
-      <div class="photo-frame">
-        <img src="foto1.jpg" alt="Foto 1">
-      </div>
-      <div class="photo-caption">Nuestro comienzo ♥</div>
-    </div>
-
-    <div class="photo-card center">
-      <div class="photo-frame">
-        <img src="foto2.jpg" alt="Foto 2">
-      </div>
-      <div class="photo-caption">Tú y yo ★</div>
-    </div>
-
-    <div class="photo-card right">
-      <div class="photo-frame">
-        <img src="foto3.jpg" alt="Foto 3">
-      </div>
-      <div class="photo-caption">Por muchos más ♥</div>
-    </div>
+    <div class="photo-card left"><div class="photo-frame"><img src="foto1.jpg"></div><div class="photo-caption">Nuestro comienzo ♥</div></div>
+    <div class="photo-card center"><div class="photo-frame"><img src="foto2.jpg"></div><div class="photo-caption">Tú y yo ★</div></div>
+    <div class="photo-card right"><div class="photo-frame"><img src="foto3.jpg"></div><div class="photo-caption">Por muchos más ♥</div></div>
   </div>
-
-  <!-- Trofeos y Botón de Carta -->
   <div class="bottom-bar">
     <div class="trophy-btn" onclick="showTrophy('Bronce: El Inicio de Todo (11/01/2024)')">
       <div class="trophy-icon">🥉</div>
-      <div class="trophy-info">
-        <span class="trophy-title">El Inicio de Todo</span>
-        <span class="trophy-desc">11 de Enero, 2024</span>
-      </div>
+      <div><span class="trophy-title">El Inicio de Todo</span><span class="trophy-desc">11 de Enero, 2024</span></div>
     </div>
-
     <div class="trophy-btn" onclick="showTrophy('Plata: Jugador 2 Conectado (Ari)')">
       <div class="trophy-icon">🥈</div>
-      <div class="trophy-info">
-        <span class="trophy-title">Jugador 2 Conectado</span>
-        <span class="trophy-desc">Mejor equipo del mundo</span>
-      </div>
+      <div><span class="trophy-title">Jugador 2 Conectado</span><span class="trophy-desc">Mejor equipo del mundo</span></div>
     </div>
-
     <div class="trophy-btn" onclick="showTrophy('Platino: ¡Lo logramos juntos!')">
+      <div class="trophy-icon">🏆</div>
+      <div><span class="trophy-title">Trofeo Platino</span><span class="trophy-desc">¡Lo logramos juntos!</span></div>
+    </div>
+    <div class="letter-btn" onclick="openLetter()">💌 Abrir Carta</div>
+  </div>
+  <div id="letterModal" class="modal-overlay">
+    <div class="letter-card">
+      <div class="letter-header">💖 Para Ari 💖</div>
+      <div class="letter-text">"Gracias por estos años que has estado junto a mí, espero lleguemos a muchos años más, ¡te amo muchísimo Ari!"</div>
+      <div class="close-btn" onclick="closeLetter()">Cerrar carta ♥</div>
+    </div>
+  </div>
+<script>
+  var startDate = new Date(2024, 0, 11, 0, 0, 0);
+  function updateCounter() {
+    var diff = new Date() - startDate;
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff / 3600000) % 24);
+    var m = Math.floor((diff / 60000) % 60);
+    var s = Math.floor((diff / 1000) % 60);
+    document.getElementById('days').innerHTML = d;
+    document.getElementById('hours').innerHTML = (h < 10 ? '0' : '') + h;
+    document.getElementById('minutes').innerHTML = (m < 10 ? '0' : '') + m;
+    document.getElementById('seconds').innerHTML = (s < 10 ? '0' : '') + s;
+  }
+  setInterval(updateCounter, 1000);
+  updateCounter();
+  var starsBox = document.getElementById('stars');
+  for (var i = 0; i < 20; i++) {
+    var st = document.createElement('div');
+    st.className = 'star'; st.innerHTML = '✦';
+    st.style.left = Math.floor(Math.random() * 940) + 'px';
+    st.style.top = Math.floor(Math.random() * 520) + 'px';
+    starsBox.appendChild(st);
+  }
+  var toastTimer;
+  function showTrophy(name) {
+    var t = document.getElementById('psToast');
+    document.getElementById('toastTitle').innerHTML = name;
+    t.className = 'ps-toast show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { t.className = 'ps-toast'; }, 3200);
+  }
+  function openLetter() {
+    document.getElementById('letterModal').className = 'modal-overlay open';
+    var icons = ['❤️', '💖', '💕', '✨', '💗'];
+    for (var i = 0; i < 16; i++) {
+      (function(idx) {
+        setTimeout(function() {
+          var h = document.createElement('div');
+          h.className = 'heart-particle';
+          h.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+          h.style.left = Math.floor(Math.random() * 900) + 20 + 'px';
+          document.body.appendChild(h);
+          setTimeout(function() { if (h.parentNode) h.parentNode.removeChild(h); }, 3600);
+        }, idx * 140);
+      })(i);
+    }
+  }
+  function closeLetter() { document.getElementById('letterModal').className = 'modal-overlay'; }
+  setTimeout(function() { showTrophy('Platino: ¡Lo logramos, Ari!'); }, 1000);
+</script>
+</body>
+</html>
